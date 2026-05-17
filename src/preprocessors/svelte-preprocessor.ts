@@ -28,7 +28,7 @@ const sortImports = (code: string, options: PrettierOptions) => {
     return sources.reduce((code, source) => {
         const snippet = code.slice(source.content.start, source.content.end);
         const preprocessed = preprocessor(snippet, options);
-        const result = code.replace(snippet, `\n${preprocessed}\n`);
+        const result = code.replace(snippet, () => `\n${preprocessed}\n`);
         return result;
     }, code);
 };
